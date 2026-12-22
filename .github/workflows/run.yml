@@ -19,18 +19,20 @@ jobs:
         uses: actions/setup-node@main
         with:
           node-version: 18
-      - name: init secrets
-        uses: shine1594/secrets-to-env-action@master
-        with:
-          secrets: ${{ toJSON(secrets) }}
-          secrets_env: production
-          prefix_prod: ""
-          file_name_prod: .env
       - name: init
         run: npm install
       - name: run
         id: run
         uses: nick-fields/retry@master
+        env:
+          TY_ACCOUNTS: ${{ secrets.TY_ACCOUNTS }}
+          WX_PUSHER_APP_TOKEN: ${{ secrets.WX_PUSHER_APP_TOKEN }}
+          WX_PUSHER_UID: ${{ secrets.WX_PUSHER_UID }}
+          WECOM_BOT_KEY: ${{ secrets.WECOM_BOT_KEY }}
+          WECOM_BOT_TELPHONE: ${{ secrets.WECOM_BOT_TELPHONE }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SENDKEY: ${{ secrets.SENDKEY }}
         with:
           timeout_minutes: 10
           max_attempts: 3
